@@ -25,4 +25,21 @@ const part1 = (data) => {
   };
 };
 
+const part2 = (data) => {
+  const DAYS = 256;
+  const fishes = data.split(",").reduce((acc, curr) => {
+    acc[curr] = acc[curr] + 1;
+    return acc;
+  }, new Array(9).fill(0));
+
+  for (let i = 1; i <= DAYS; i++) {
+    const fish0 = fishes.shift();
+    fishes.push(fish0);
+    fishes[6] += fish0;
+  }
+
+  return fishes.reduce((acc, curr) => acc + curr, 0);
+};
+
 console.log({ part1: part1(final) });
+console.log({ part2: part2(final) });
